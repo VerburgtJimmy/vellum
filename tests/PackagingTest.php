@@ -58,6 +58,8 @@ it('still ships everything the package needs at runtime', function () use ($arch
         'resources/dist/vellum.css',
         'resources/dist/vellum.js',
         'resources/dist/vellum-playground.js',
+        'resources/dist/inter-latin-wght-normal.woff2',
+        'resources/dist/inter-LICENSE.txt',
         'resources/views/layouts/docs.blade.php',
         'resources/stubs/index.md',
         'docs/index.md',

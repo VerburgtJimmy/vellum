@@ -440,6 +440,36 @@ it('falls back to neutral for an unknown colour preset', function (): void {
     expect($html)->toContain('data-vellum-preset="neutral"');
 });
 
+it('preloads the bundled font ahead of the stylesheet by default', function (): void {
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    $html = (string) $this->get('/docs')->assertOk()->getContent();
+
+    expect($html)->toContain('data-vellum-font="inter"')
+        ->toContain('<link rel="preload" href="'.Assets::fontUrl().'" as="font" type="font/woff2" crossorigin>')
+        ->and(strpos($html, 'rel="preload"'))->toBeLessThan(strpos($html, 'vellum.css'));
+});
+
+it('asks for no font file when the system font is configured', function (): void {
+    config()->set('vellum.theme.font', 'system');
+
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect($this->get('/docs')->assertOk()->getContent())
+        ->toContain('data-vellum-font="system"')
+        ->not->toContain('inter-latin-wght-normal.woff2');
+});
+
+it('names Inter only under the page marker, in the base layer a site stylesheet overrides', function (): void {
+    $css = (string) file_get_contents(Assets::cssPath());
+    $rule = 'html[data-vellum-font=inter] body{font-family:"Inter Variable",var(--vellum-font-system)}';
+    $before = substr($css, 0, (int) strpos($css, $rule));
+
+    expect($css)->toContain($rule)
+        ->and(substr_count($css, '"Inter Variable",'))->toBe(1)
+        ->and(substr($before, (int) strrpos($before, '@layer ')))->toStartWith('@layer base{');
+});
+
 it('marks only the header bar itself as the header, since the scrollspy measures that element', function (): void {
     config()->set('vellum.layout.search', 'header');
     $this->writeDoc('index.md', "---\ntitle: Home\n---\n## One\n\nText.\n");

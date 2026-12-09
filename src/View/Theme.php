@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Vellum\View;
 
 /**
- * Resolves docs colour presets and the configured accent.
+ * Resolves docs colour presets, the configured accent and the body font.
  */
 final class Theme
 {
@@ -21,6 +21,17 @@ final class Theme
         'laravel',
     ];
 
+    /**
+     * Body fonts. Inter is bundled in resources/dist; system is the reader's
+     * own UI font.
+     *
+     * @var list<string>
+     */
+    public const FONTS = [
+        'inter',
+        'system',
+    ];
+
     public static function preset(): string
     {
         $preset = self::configuredPreset();
@@ -34,6 +45,13 @@ final class Theme
     public static function configuredPreset(): string
     {
         return strtolower(trim((string) config('vellum.theme.preset', 'neutral')));
+    }
+
+    public static function font(): string
+    {
+        $font = strtolower(trim((string) config('vellum.theme.font', 'inter')));
+
+        return in_array($font, self::FONTS, true) ? $font : 'inter';
     }
 
     /**

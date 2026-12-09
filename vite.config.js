@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 /**
@@ -19,8 +21,40 @@ function stripCssImports() {
   }
 }
 
+/**
+ * Version the font URL in vellum.css the way Assets versions the other files,
+ * so the layout's preload matches it, and ship the font's licence beside it.
+ */
+function interFont() {
+  const font = 'inter-latin-wght-normal.woff2'
+
+  return {
+    name: 'vellum-inter-font',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const file = bundle[font]
+      const css = bundle['vellum.css']
+
+      if (!file || !css) {
+        this.error(`${font} or vellum.css missing from the build`)
+      }
+
+      const hash = createHash('md5').update(file.source).digest('hex').slice(0, 8)
+      css.source = String(css.source).replaceAll(font, `${font}?v=${hash}`)
+
+      this.emitFile({
+        type: 'asset',
+        fileName: 'inter-LICENSE.txt',
+        source: readFileSync(resolve(__dirname, 'node_modules/@fontsource-variable/inter/LICENSE')),
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [tailwindcss(), stripCssImports()],
+  // Relative URLs in vellum.css, so the font resolves wherever the CSS is served.
+  base: './',
+  plugins: [tailwindcss(), stripCssImports(), interFont()],
   resolve: {
     alias: {
       // Prefer pre-minified ESM entry points so the main gzip budget stays lean.
@@ -34,6 +68,7 @@ export default defineConfig({
     minify: 'esbuild',
     target: 'es2020',
     cssMinify: true,
+    assetsInlineLimit: 0,
     rollupOptions: {
       input: resolve(__dirname, 'resources/js/vellum.js'),
       output: {

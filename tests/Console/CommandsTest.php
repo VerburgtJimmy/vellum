@@ -91,7 +91,9 @@ it('installs config stubs and public assets', function (): void {
     expect(is_file($configTarget))->toBeTrue()
         ->and(is_file($this->docsPath().'/index.md'))->toBeTrue()
         ->and(is_file($publicTarget.'/vellum.css'))->toBeTrue()
-        ->and(is_file($publicTarget.'/vellum.js'))->toBeTrue();
+        ->and(is_file($publicTarget.'/vellum.js'))->toBeTrue()
+        ->and(is_file($publicTarget.'/inter-latin-wght-normal.woff2'))->toBeTrue()
+        ->and(is_file($publicTarget.'/inter-LICENSE.txt'))->toBeTrue();
 
     $original = file_get_contents($this->docsPath().'/index.md');
     file_put_contents($this->docsPath().'/index.md', "custom\n");
@@ -142,6 +144,8 @@ it('exports documents assets and search index for a static host', function (): v
         ->and(is_file($guide))->toBeTrue()
         ->and(is_file($asset))->toBeTrue()
         ->and(is_file($css))->toBeTrue()
+        ->and(is_file($out.'/vendor/vellum/inter-latin-wght-normal.woff2'))->toBeTrue()
+        ->and(is_file($out.'/vendor/vellum/inter-LICENSE.txt'))->toBeTrue()
         ->and(is_file($search))->toBeTrue();
 
     $html = file_get_contents($index);
@@ -150,6 +154,7 @@ it('exports documents assets and search index for a static host', function (): v
     expect($html)->not->toBeFalse()
         ->and($html)->toContain('Hello export')
         ->and($html)->toContain('../vendor/vellum/vellum.css')
+        ->and($html)->toContain('href="../vendor/vellum/inter-latin-wght-normal.woff2?v=')
         ->and($guideHtml)->not->toBeFalse()
         ->and($guideHtml)->toContain('Guide body')
         ->and($guideHtml)->toContain('../../../vendor/vellum/vellum.css')

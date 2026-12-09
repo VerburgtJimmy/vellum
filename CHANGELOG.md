@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `note` callout is grey instead of orange
 - The `neutral` preset is a true grey, without the faint pink tint. `theme.primary` still tints it
 - A tab group is one surface, with no second box around its panel or its code
+- Pages use Inter, bundled with the package and served with its other assets, instead of the reader's system font. Set `theme.font` to `system` to switch back
 
 ### Fixed
 

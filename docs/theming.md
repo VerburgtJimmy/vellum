@@ -10,6 +10,7 @@ description: Three contrast-tested presets, a brand accent, corner radius, and a
     'accent' => null,
     'radius' => '0.5rem',
     'default' => 'system',
+    'font' => 'inter',
 ],
 ```
 
@@ -111,19 +112,28 @@ gap between them, so the two corners nest evenly at any `radius`.
 
 ## Fonts
 
+`font` is `inter` by default: Inter, bundled with the package, so no page asks another
+host for it. `system` uses the reader's own UI font. A layout published from an earlier
+release keeps the system font until it is published again.
+
+```php
+'font' => 'system',
+```
+
 `fonts` is a top-level config key, separate from `theme`. Its value is added to the layout
 head as raw HTML, so you can load a web font without publishing the layout:
 
 ```php
-'fonts' => '<link rel="stylesheet" href="https://example.com/inter.css">',
+'fonts' => '<link rel="stylesheet" href="https://example.com/brand.css">',
 ```
 
 Loading the font does not apply it. Set the family in a stylesheet the layout already
-loads, or add a `<style>` block to the same value:
+loads, or add a `<style>` block to the same value. Either wins over `font`; set `font` to
+`system` too, so Inter is not preloaded for nothing:
 
 ```php
-'fonts' => '<link rel="stylesheet" href="https://example.com/inter.css">'
-    .'<style>body { font-family: Inter, sans-serif }</style>',
+'fonts' => '<link rel="stylesheet" href="https://example.com/brand.css">'
+    .'<style>body { font-family: Brand, sans-serif }</style>',
 ```
 
 ## Where search sits

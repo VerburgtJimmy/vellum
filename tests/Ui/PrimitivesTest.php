@@ -61,6 +61,21 @@ it('serves compiled assets with immutable cache headers', function (): void {
         ->assertOk();
 });
 
+it('serves the bundled font uncompressed at the URL vellum.css asks for', function (): void {
+    $font = $this->get(route('vellum.assets.font', ['v' => 'test']), ['Accept-Encoding' => 'gzip'])
+        ->assertOk()
+        ->assertHeader('Content-Type', 'font/woff2');
+
+    expect($font->headers->get('Content-Encoding'))->toBeNull()
+        ->and($font->headers->get('Cache-Control'))->toContain('immutable');
+
+    $url = Assets::fontUrl();
+
+    expect($url)->toContain('/vendor/vellum/inter-latin-wght-normal.woff2?v=')
+        ->and((string) file_get_contents(Assets::cssPath()))
+        ->toContain('url(./'.substr($url, (int) strrpos($url, '/') + 1).')');
+});
+
 it('keeps the floating-ui runtime in the lazy anchor chunk only', function (): void {
     $main = file_get_contents(Assets::jsPath());
     $chunk = file_get_contents(Assets::anchorJsPath());

@@ -12,6 +12,7 @@
     "@alpinejs/anchor": "^3.14.9",
     "@alpinejs/collapse": "^3.14.9",
     "@alpinejs/focus": "^3.14.9",
+    "@fontsource-variable/inter": "^5.3.1",
     "@tailwindcss/vite": "^4.1.4",
     "alpinejs": "^3.14.9",
     "tailwindcss": "^4.1.4",

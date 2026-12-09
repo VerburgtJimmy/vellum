@@ -40,7 +40,7 @@ The site follows the app's locale, `app.locale`. See [Translations](/docs/transl
 
 ## Theme
 
-See [Theming](/docs/theming) for the presets, the accent colour and the contrast target.
+See [Theming](/docs/theming) for the presets, the accent colour, the font and the contrast target.
 
 ```php
 'theme' => [
@@ -49,6 +49,7 @@ See [Theming](/docs/theming) for the presets, the accent colour and the contrast
     'accent' => null,
     'radius' => '0.5rem',
     'default' => 'system',
+    'font' => 'inter',
 ],
 ```
 
