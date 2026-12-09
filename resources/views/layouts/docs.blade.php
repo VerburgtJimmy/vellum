@@ -12,6 +12,7 @@
     $rootStyles = ['--radius: '.$themeRadius];
     $playground = config('vellum.openapi.enabled') && config('vellum.openapi.playground', true);
     $favicon = DocsView::favicon();
+    $socialImage ??= DocsView::socialImage(staticExport: $staticExport ?? false);
 
     if ($themePrimary !== null && $themePrimary !== '') {
         $rootStyles[] = '--vellum-primary-hue: '.$themePrimary;
@@ -90,10 +91,16 @@
     @if (! empty($canonical ?? null))
         <meta property="og:url" content="{{ $canonical }}">
     @endif
-    <meta name="twitter:card" content="summary">
+    @if ($socialImage !== null)
+        <meta property="og:image" content="{{ $socialImage }}">
+    @endif
+    <meta name="twitter:card" content="{{ $socialImage !== null ? 'summary_large_image' : 'summary' }}">
     <meta name="twitter:title" content="{{ $pageTitle ?? config('vellum.name') }}">
     @if (! empty($description ?? null))
         <meta name="twitter:description" content="{{ $description }}">
+    @endif
+    @if ($socialImage !== null)
+        <meta name="twitter:image" content="{{ $socialImage }}">
     @endif
     @if (! empty(config('vellum.fonts')))
         {!! config('vellum.fonts') !!}

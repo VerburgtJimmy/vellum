@@ -618,6 +618,26 @@ it('keeps canonical and og:url absolute in an export, matching the sitemap', fun
         ->and((string) file_get_contents($out.'/sitemap.xml'))->toContain('<loc>https://example.com/docs/guides/one</loc>');
 })->with(['/', 'https://example.com']);
 
+it('keeps the shared image absolute in an export', function (): void {
+    $out = sys_get_temp_dir().'/vellum-tests/export-image-'.$this->fixtureId();
+
+    if (is_dir($out)) {
+        $this->deleteDirectory($out);
+    }
+
+    config()->set('app.url', 'https://example.com');
+    config()->set('vellum.export.out', $out);
+    config()->set('vellum.social_image', '/images/card.png');
+
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    $this->artisan('vellum:export')->assertSuccessful();
+
+    expect((string) file_get_contents($out.'/docs/index.html'))
+        ->toContain('<meta property="og:image" content="https://example.com/images/card.png">')
+        ->toContain('<meta name="twitter:image" content="https://example.com/images/card.png">');
+});
+
 it('removes what an earlier export published and this one does not, and nothing else', function (): void {
     $out = sys_get_temp_dir().'/vellum-tests/export-stale-'.$this->fixtureId();
 
