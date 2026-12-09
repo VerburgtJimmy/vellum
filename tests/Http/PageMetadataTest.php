@@ -137,3 +137,78 @@ it('puts the canonical on route.domain, the host that serves the docs', function
 
     expect(DocsView::canonical('/docs/why', staticExport: true))->toBe('https://acme.github.io/docs-site/docs/why');
 });
+
+it('sets no favicon unless one is configured', function (): void {
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<link rel="icon" href="data:,">');
+});
+
+it('links the configured favicon, from the site root unless it is a url', function (string $favicon, string $href): void {
+    config()->set('vellum.favicon', $favicon);
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<link rel="icon" href="'.$href.'">')
+        ->not->toContain('href="data:,"');
+})->with([
+    ['/favicon.svg', '/favicon.svg'],
+    ['favicon.ico', '/favicon.ico'],
+    ['https://cdn.example.com/icon.png', 'https://cdn.example.com/icon.png'],
+]);
+
+it('shares no image unless one is configured', function (): void {
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<meta name="twitter:card" content="summary">')
+        ->not->toContain('og:image')
+        ->not->toContain('twitter:image');
+});
+
+it('shares the configured image as an absolute url with a large card', function (string $image, string $url): void {
+    config()->set('vellum.social_image', $image);
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<meta property="og:image" content="'.$url.'">')
+        ->toContain('<meta name="twitter:image" content="'.$url.'">')
+        ->toContain('<meta name="twitter:card" content="summary_large_image">');
+})->with([
+    ['/images/card.png', 'https://docs.example.com/images/card.png'],
+    ['images/card.png', 'https://docs.example.com/images/card.png'],
+    ['https://cdn.example.com/card.png', 'https://cdn.example.com/card.png'],
+]);
+
+it('lets a page share an image of its own', function (): void {
+    config()->set('vellum.social_image', '/images/card.png');
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+    $this->writeDoc('deploy.md', "---\ntitle: Deploy\nimage: /images/deploy.png\n---\nBody");
+
+    expect((string) $this->get('/docs/deploy')->assertOk()->getContent())
+        ->toContain('<meta property="og:image" content="https://docs.example.com/images/deploy.png">')
+        ->toContain('<meta name="twitter:image" content="https://docs.example.com/images/deploy.png">')
+        ->not->toContain('card.png')
+        ->and((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<meta property="og:image" content="https://docs.example.com/images/card.png">');
+});
+
+it('shares the configured image on pages that are not documents', function (): void {
+    config()->set('vellum.social_image', '/images/card.png');
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs/nope')->assertNotFound()->getContent())
+        ->toContain('<meta property="og:image" content="https://docs.example.com/images/card.png">');
+});
+
+it('leaves out an image path when app.url is not an origin', function (): void {
+    config()->set('app.url', '');
+    config()->set('vellum.social_image', '/images/card.png');
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<meta name="twitter:card" content="summary">')
+        ->not->toContain('og:image')
+        ->not->toContain('twitter:image');
+});

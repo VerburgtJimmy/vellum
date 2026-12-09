@@ -11,6 +11,8 @@ Each page outputs its own `<title>`, a `<meta name="description">` taken from it
 
 The canonical link is only written when `app.url` is an absolute `http://` or `https://` URL. Otherwise the tag is left out.
 
+Set `social_image` in the config to give shared links an image, and `image` in a page's frontmatter to give one page its own. A path from the site root is made absolute the same way as the canonical link, so it needs `app.url` too.
+
 :::note
 A page without a `description` in its frontmatter gets no meta description. Of all the frontmatter keys, this is the one to fill in on every page.
 :::

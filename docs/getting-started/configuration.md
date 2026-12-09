@@ -16,6 +16,8 @@ description: Every config key and frontmatter field, all frozen since 0.5.
 | `route.domain` | `null` | Optional domain for the docs routes. Canonical links and the sitemap use it as their host, with the scheme from `app.url` |
 | `repo` | `null` | Base URL for the "Edit on GitHub" link |
 | `logo` | `null` | Path to an SVG file, or a Blade view name, for the site logo |
+| `favicon` | `null` | The site's icon: a URL, or a path from the site root such as `/favicon.svg`. Unset, pages link no icon |
+| `social_image` | `null` | The image shown when a page is shared, as `og:image` and `twitter:image`, with a large Twitter card. A URL, or a path from the site root made absolute with `app.url`. See [Search engines](/docs/seo#per-page) |
 | `links` | `[]` | Extra links, each with `label`, `href` and an optional `icon: github`. Shown in the sidebar footer, or in the header when `layout.search` is `header` |
 | `layout.search` | `env('VELLUM_LAYOUT_SEARCH', 'sidebar')` | Where the search field sits: `sidebar` or `header`. See [Theming](/docs/theming#where-search-sits) |
 | `layout.toc` | `env('VELLUM_LAYOUT_TOC', 'window')` | How the table of contents marks what is on screen: `window` or `line`. See [Theming](/docs/theming#table-of-contents) |
@@ -112,6 +114,7 @@ Pages accept these frontmatter keys, which are also frozen:
 | --- | --- |
 | `title` | Page title. Falls back to the first heading, then the file name |
 | `description` | Meta description, also shown on the next-page card and on cards that ask for it |
+| `image` | The image shown when the page is shared, in place of `social_image`. A URL, or a path from the site root |
 | `slug` | Overrides the URL slug |
 | `order` | Position among sibling pages when `meta.json` does not list them |
 | `full` | Hides the table of contents column |

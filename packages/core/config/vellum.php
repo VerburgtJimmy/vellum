@@ -87,6 +87,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Favicon
+    |--------------------------------------------------------------------------
+    |
+    | URL of the site's icon, or a path from the site root such as
+    | /favicon.svg. Null sets no icon.
+    |
+    */
+    'favicon' => null,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Social image
+    |--------------------------------------------------------------------------
+    |
+    | The image shown when a page is shared, as og:image and twitter:image.
+    | A URL, or a path from the site root that is made absolute the way the
+    | canonical link is. A page's image frontmatter takes its place.
+    |
+    */
+    'social_image' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | Header links
     |--------------------------------------------------------------------------
     |

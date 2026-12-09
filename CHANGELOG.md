@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `favicon` sets the site's icon, as a URL or a path from the site root
+- `social_image` adds an image to the Open Graph and Twitter tags of every page, and a page's `image` frontmatter replaces it
+
 ### Changed
 
 - A `note` callout is grey instead of orange

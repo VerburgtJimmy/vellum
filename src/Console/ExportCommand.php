@@ -406,11 +406,11 @@ HTML;
     private function rewriteHtml(string $html, string $out, string $htmlPath, string $prefix, string $baseUrl, bool $rootRelative = false): string
     {
         // The canonical and og:url name the page for crawlers and have to stay
-        // absolute, matching the sitemap. Set them aside while every other
-        // link is made relative.
+        // absolute, matching the sitemap, as does the shared image. Set them
+        // aside while every other link is made relative.
         $kept = [];
         $html = preg_replace_callback(
-            '#(<link rel="canonical" href="|<meta property="og:url" content=")([^"]*)"#',
+            '#(<link rel="canonical" href="|<meta property="og:(?:url|image)" content="|<meta name="twitter:image" content=")([^"]*)"#',
             static function (array $match) use (&$kept): string {
                 $kept[] = $match[2];
 

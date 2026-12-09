@@ -1,4 +1,5 @@
 @php
+    use Vellum\Http\DocsView;
     use Vellum\View\Assets;
     use Vellum\View\ScriptStrings;
     use Vellum\View\Theme;
@@ -10,6 +11,8 @@
     $themeAccent = Theme::accent();
     $rootStyles = ['--radius: '.$themeRadius];
     $playground = config('vellum.openapi.enabled') && config('vellum.openapi.playground', true);
+    $favicon = DocsView::favicon();
+    $socialImage ??= DocsView::socialImage(staticExport: $staticExport ?? false);
 
     if ($themePrimary !== null && $themePrimary !== '') {
         $rootStyles[] = '--vellum-primary-hue: '.$themePrimary;
@@ -62,7 +65,11 @@
         })();
     </script>
     <title>@yield('title', config('vellum.name'))</title>
-    <link rel="icon" href="data:,">
+    @if ($favicon !== null)
+        <link rel="icon" href="{{ $favicon }}">
+    @else
+        <link rel="icon" href="data:,">
+    @endif
     @if (! empty($description ?? null))
         <meta name="description" content="{{ $description }}">
     @endif
@@ -84,10 +91,16 @@
     @if (! empty($canonical ?? null))
         <meta property="og:url" content="{{ $canonical }}">
     @endif
-    <meta name="twitter:card" content="summary">
+    @if ($socialImage !== null)
+        <meta property="og:image" content="{{ $socialImage }}">
+    @endif
+    <meta name="twitter:card" content="{{ $socialImage !== null ? 'summary_large_image' : 'summary' }}">
     <meta name="twitter:title" content="{{ $pageTitle ?? config('vellum.name') }}">
     @if (! empty($description ?? null))
         <meta name="twitter:description" content="{{ $description }}">
+    @endif
+    @if ($socialImage !== null)
+        <meta name="twitter:image" content="{{ $socialImage }}">
     @endif
     @if (! empty(config('vellum.fonts')))
         {!! config('vellum.fonts') !!}

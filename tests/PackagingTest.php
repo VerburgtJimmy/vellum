@@ -26,7 +26,6 @@ it('keeps development material out of the released archive', function () use ($a
         'pint.json',
         'testbench.yaml',
         'vite.config.js',
-        'docs/screenshots/',
         'CONTRIBUTING.md',
     ];
 

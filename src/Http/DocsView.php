@@ -32,6 +32,7 @@ final class DocsView
         $switcher = $repository->versionSwitcherData($document->slug, $document->version);
         $searchPlacement = config('vellum.layout.search', 'sidebar') === 'header' ? 'header' : 'sidebar';
         $html = $repository->render($document, $cacheFragment);
+        $image = $document->frontmatter['image'] ?? null;
 
         return [
             'document' => $document,
@@ -52,6 +53,7 @@ final class DocsView
             'versionPages' => $switcher['versionPages'],
             'pageTitle' => self::pageTitle($document->title),
             'canonical' => self::canonical($repository->hrefFor($document->slug, $document->version), $staticExport),
+            'socialImage' => self::socialImage(is_string($image) ? $image : null, $staticExport),
             'markdownSource' => self::source($document),
             'rawUrl' => self::rawUrl($document),
             'editUrl' => self::editUrl($document),
@@ -178,6 +180,46 @@ final class DocsView
         }
 
         return $parts['scheme'].'://'.$domain.(isset($parts['port']) ? ':'.$parts['port'] : '').rtrim($parts['path'] ?? '', '/');
+    }
+
+    /**
+     * The favicon href: a URL as given, or a path from the site root. Null
+     * when none is set.
+     */
+    public static function favicon(): ?string
+    {
+        $favicon = config('vellum.favicon');
+
+        if (! is_string($favicon) || trim($favicon) === '') {
+            return null;
+        }
+
+        $favicon = trim($favicon);
+
+        // A scheme (https:, data:) or a protocol-relative //host.
+        if (preg_match('#^(?:[a-z][a-z0-9+.-]*:|//)#i', $favicon) === 1) {
+            return $favicon;
+        }
+
+        return '/'.ltrim($favicon, '/');
+    }
+
+    /**
+     * Absolute URL of the image a page is shared with: the page's own, else
+     * social_image. A path is made absolute as the canonical link is, so it
+     * is null when there is no origin to do that with.
+     */
+    public static function socialImage(?string $page = null, bool $staticExport = false): ?string
+    {
+        $image = $page !== null && trim($page) !== '' ? $page : config('vellum.social_image');
+
+        if (! is_string($image) || trim($image) === '') {
+            return null;
+        }
+
+        $image = trim($image);
+
+        return self::isOrigin($image) ? $image : self::canonical($image, $staticExport);
     }
 
     private static function isOrigin(string $value): bool
