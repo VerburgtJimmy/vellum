@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `neutral` preset's buttons, links and step markers are a true grey. They had a faint pink tint from a default hue of 0. `theme.primary` still tints them
 - A tab group is one surface. The open panel no longer sits in a second bordered box, and in code tabs the code block fills the group under the labels instead of sitting in a frame of its own
 
+### Fixed
+
+- The wash that sweeps down a code block after copying passes once, where it repeated
+
 ## [0.10.1] - 2026-11-18
 
 ### Fixed
