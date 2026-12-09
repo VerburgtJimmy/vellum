@@ -44,7 +44,12 @@ final class AssetController extends Controller
         return $this->file($request, Assets::playgroundJsPath(), 'text/javascript; charset=UTF-8');
     }
 
-    private function file(Request $request, string $path, string $contentType): Response
+    public function font(Request $request): Response
+    {
+        return $this->file($request, Assets::fontPath(), 'font/woff2', compress: false);
+    }
+
+    private function file(Request $request, string $path, string $contentType, bool $compress = true): Response
     {
         if (! is_file($path)) {
             abort(404);
@@ -62,7 +67,7 @@ final class AssetController extends Controller
             'Vary' => 'Accept-Encoding',
         ];
 
-        $acceptsGzip = str_contains(strtolower($request->header('Accept-Encoding', '')), 'gzip');
+        $acceptsGzip = $compress && str_contains(strtolower($request->header('Accept-Encoding', '')), 'gzip');
 
         if ($acceptsGzip) {
             $encoded = gzencode($contents, 6);

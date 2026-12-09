@@ -39,6 +39,11 @@ final class Assets
         return dirname(__DIR__, 2).'/resources/dist/vellum-playground.js';
     }
 
+    public static function fontPath(): string
+    {
+        return dirname(__DIR__, 2).'/resources/dist/inter-latin-wght-normal.woff2';
+    }
+
     public static function cssUrl(): string
     {
         return route('vellum.assets.css', ['v' => self::hash(self::cssPath())]);
@@ -67,6 +72,14 @@ final class Assets
     public static function playgroundJsUrl(): string
     {
         return route('vellum.assets.playground', ['v' => self::hash(self::playgroundJsPath())]);
+    }
+
+    /**
+     * The same URL vellum.css asks for, so a preload of it is used.
+     */
+    public static function fontUrl(): string
+    {
+        return route('vellum.assets.font', ['v' => self::hash(self::fontPath())]);
     }
 
     private static function hash(string $path): string
