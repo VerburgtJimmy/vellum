@@ -112,11 +112,9 @@ gap between them, so the two corners nest evenly at any `radius`.
 
 ## Fonts
 
-`font` is `inter` by default: Inter, bundled with the package (SIL Open Font License,
-shipped beside it as `inter-LICENSE.txt`) and served with its other assets, so no page asks
-another host for it. `system` uses the reader's own UI font. Code keeps its monospace font
-either way. A layout published from an earlier release keeps the system font until it is
-published again.
+`font` is `inter` by default: Inter, bundled with the package, so no page asks another
+host for it. `system` uses the reader's own UI font. A layout published from an earlier
+release keeps the system font until it is published again.
 
 ```php
 'font' => 'system',
