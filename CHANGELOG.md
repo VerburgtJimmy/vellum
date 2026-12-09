@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `favicon` sets the site's icon, as a URL or a path from the site root
+
 ### Changed
 
 - A `note` callout is grey instead of orange

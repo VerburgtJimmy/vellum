@@ -137,3 +137,23 @@ it('puts the canonical on route.domain, the host that serves the docs', function
 
     expect(DocsView::canonical('/docs/why', staticExport: true))->toBe('https://acme.github.io/docs-site/docs/why');
 });
+
+it('sets no favicon unless one is configured', function (): void {
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<link rel="icon" href="data:,">');
+});
+
+it('links the configured favicon, from the site root unless it is a url', function (string $favicon, string $href): void {
+    config()->set('vellum.favicon', $favicon);
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nHi");
+
+    expect((string) $this->get('/docs')->assertOk()->getContent())
+        ->toContain('<link rel="icon" href="'.$href.'">')
+        ->not->toContain('href="data:,"');
+})->with([
+    ['/favicon.svg', '/favicon.svg'],
+    ['favicon.ico', '/favicon.ico'],
+    ['https://cdn.example.com/icon.png', 'https://cdn.example.com/icon.png'],
+]);

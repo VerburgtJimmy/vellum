@@ -1,4 +1,5 @@
 @php
+    use Vellum\Http\DocsView;
     use Vellum\View\Assets;
     use Vellum\View\ScriptStrings;
     use Vellum\View\Theme;
@@ -10,6 +11,7 @@
     $themeAccent = Theme::accent();
     $rootStyles = ['--radius: '.$themeRadius];
     $playground = config('vellum.openapi.enabled') && config('vellum.openapi.playground', true);
+    $favicon = DocsView::favicon();
 
     if ($themePrimary !== null && $themePrimary !== '') {
         $rootStyles[] = '--vellum-primary-hue: '.$themePrimary;
@@ -62,7 +64,11 @@
         })();
     </script>
     <title>@yield('title', config('vellum.name'))</title>
-    <link rel="icon" href="data:,">
+    @if ($favicon !== null)
+        <link rel="icon" href="{{ $favicon }}">
+    @else
+        <link rel="icon" href="data:,">
+    @endif
     @if (! empty($description ?? null))
         <meta name="description" content="{{ $description }}">
     @endif

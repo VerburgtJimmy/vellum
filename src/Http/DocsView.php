@@ -180,6 +180,28 @@ final class DocsView
         return $parts['scheme'].'://'.$domain.(isset($parts['port']) ? ':'.$parts['port'] : '').rtrim($parts['path'] ?? '', '/');
     }
 
+    /**
+     * The favicon href: a URL as given, or a path from the site root. Null
+     * when none is set.
+     */
+    public static function favicon(): ?string
+    {
+        $favicon = config('vellum.favicon');
+
+        if (! is_string($favicon) || trim($favicon) === '') {
+            return null;
+        }
+
+        $favicon = trim($favicon);
+
+        // A scheme (https:, data:) or a protocol-relative //host.
+        if (preg_match('#^(?:[a-z][a-z0-9+.-]*:|//)#i', $favicon) === 1) {
+            return $favicon;
+        }
+
+        return '/'.ltrim($favicon, '/');
+    }
+
     private static function isOrigin(string $value): bool
     {
         return str_starts_with($value, 'http://') || str_starts_with($value, 'https://');
