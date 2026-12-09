@@ -7,8 +7,8 @@ Use tabs for alternatives, such as two ways to install the same package or one c
 written in two languages. Tabs hide all but one panel, so keep content that readers should
 go through in sequence on the page itself.
 
-Every tab group is one card, with an underlined row of labels over the panel and no second
-box inside it. The underline slides to the label the reader picks.
+Every tab group is one card, with an underlined row of labels over the panel. The underline
+slides to the label the reader picks.
 
 ```md
 :::tabs
