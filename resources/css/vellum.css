@@ -1084,9 +1084,8 @@
 }
 
 /*
- * Every tab group is one card: an underlined row of labels over the panels.
- * Code tabs hold a code block in the panel; other tabs hold a sheet of
- * prose, inset the same way.
+ * Every tab group is one surface: a row of labels over the open panel, with
+ * no box of its own. Code tabs take the code block's colour and hold it flush.
  */
 .vellum-tabs {
   margin: 1.25rem 0;
@@ -1102,7 +1101,8 @@
   align-items: center;
   flex-wrap: nowrap;
   gap: 0.875rem;
-  padding: 0 0.75rem;
+  padding: 0 1rem;
+  box-shadow: inset 0 -1px var(--border);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -1162,11 +1162,7 @@
 }
 
 .vellum-tabs-panel {
-  margin: 0 var(--vellum-inset) var(--vellum-inset);
   padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--vellum-inset-radius);
-  background: var(--background);
 }
 
 .vellum-tabs-panel > :first-child {
@@ -1177,19 +1173,20 @@
   margin-bottom: 0;
 }
 
+.vellum-tabs-code {
+  background: var(--muted);
+}
+
 .vellum-tabs-code .vellum-tabs-panel {
   padding: 0;
-  border: 0;
-  background: transparent;
 }
 
 .vellum-tabs-code .vellum-code {
   margin: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--vellum-inset-radius);
+  border: 0;
+  border-radius: 0;
   background: var(--muted);
   color: var(--foreground);
-  overflow: hidden;
 }
 
 .vellum-tabs-code .vellum-code pre {

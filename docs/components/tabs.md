@@ -7,8 +7,8 @@ Use tabs for alternatives, such as two ways to install the same package or one c
 written in two languages. Tabs hide all but one panel, so keep content that readers should
 go through in sequence on the page itself.
 
-Every tab group is one card, with an underlined row of labels over the panel. The underline
-slides to the label the reader picks.
+Every tab group is one card, with an underlined row of labels over the panel and no second
+box inside it. The underline slides to the label the reader picks.
 
 ```md
 :::tabs
@@ -32,7 +32,8 @@ Each `::tab[Label]` starts a panel that continues until the next `::tab` or the 
 ## Code tabs
 
 When every panel holds exactly one fenced code block and nothing else, Vellum renders the
-group as code tabs: the same card, with the code block in place of the panel.
+group as code tabs: one frame in the code block's colour, with the code flush under the
+labels.
 
 :::tabs persist="install"
 ::tab[Composer]
