@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- A `note` callout is grey instead of orange
+- The `neutral` preset is a true grey, without the faint pink tint. `theme.primary` still tints it
+- A tab group is one surface, with no second box around its panel or its code
+
+### Fixed
+
+- The wash that sweeps down a code block after copying passes once
+
 ## [0.10.1] - 2026-11-18
 
 ### Fixed

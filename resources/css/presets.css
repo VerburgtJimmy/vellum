@@ -5,7 +5,7 @@
  | Surface model, identical in every preset and both modes:
  |   background  the canvas, at the light or dark extreme, carrying prose
  |   card        one step toward mid-grey: sidebar, callouts, popovers
- |   muted       a second step: code blocks, table headers, tab strips, steps
+ |   muted       a second step: code blocks, code tabs, table headers, steps
  | Surfaces only ever move away from the canvas in one direction per mode, which
  | is what tests/Support/PresetContrastTest checks along with WCAG AA text.
  */

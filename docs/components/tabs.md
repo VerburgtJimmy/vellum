@@ -32,7 +32,8 @@ Each `::tab[Label]` starts a panel that continues until the next `::tab` or the 
 ## Code tabs
 
 When every panel holds exactly one fenced code block and nothing else, Vellum renders the
-group as code tabs: the same card, with the code block in place of the panel.
+group as code tabs: one frame in the code block's colour, with the code flush under the
+labels.
 
 :::tabs persist="install"
 ::tab[Composer]

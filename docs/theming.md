@@ -17,7 +17,7 @@ description: Three contrast-tested presets, a brand accent, corner radius, and a
 
 | Preset | Notes |
 | --- | --- |
-| `neutral` | The default grey. `primary` (an oklch hue) only applies to this preset. |
+| `neutral` | The default grey, with no tint. `primary` (an oklch hue) tints it and only applies to this preset. |
 | `ocean` | Cool blue page and a deep navy accent, with a near-black navy dark mode. |
 | `laravel` | The laravel.com colours: warm sand neutrals and the Laravel red. |
 
@@ -40,11 +40,11 @@ Every preset uses the same three surface layers in both modes:
 | --- | --- | --- |
 | `--background` | prose | the canvas, at the light or dark extreme |
 | `--card` | sidebar, tab groups, the next-page card, popovers | one step toward mid-grey |
-| `--muted` | code blocks, table headers, image mats, step markers | a second step |
+| `--muted` | code blocks, code tabs, table headers, image mats, step markers | a second step |
 
 Each layer steps away from the canvas in one direction: darker in light mode and lighter
 in dark mode. The reading surface stays the cleanest part of the page, and nested elements
-go one step deeper, so a code block inside a tab group sits below the group. The contrast
+go one step deeper, so a code block among the prose of a tab group sits below the group. The contrast
 test checks both the direction and the order.
 
 ## Accent
@@ -101,9 +101,9 @@ together. Only a few small inline details, such as inline code and task checkbox
 fixed radius. Any CSS length works.
 
 Surfaces such as code blocks, tab groups, cards, tables and the search dialog are rounded
-4px past `radius`. Anything set inside a surface, like the panel of a tab group, follows the
-surface's curve: its radius is the surface's less the gap between them, so the two corners
-nest evenly at any `radius`.
+4px past `radius`. Anything set inside a surface, like the method label in the endpoint bar
+of an API reference page, follows the surface's curve: its radius is the surface's less the
+gap between them, so the two corners nest evenly at any `radius`.
 
 ```php
 'radius' => '0.25rem',
