@@ -981,8 +981,8 @@
 /*
  * A callout is a note in the flow of the page, not a box: a bar in its type's
  * colour down its left edge, and a title line naming the type (or the
- * author's title) with its glyph. Warnings and dangers are tinted as well, so
- * they do not read as quietly as a note.
+ * author's title) with its glyph. A note keeps the default grey. Warnings and
+ * dangers are tinted as well, so they do not read as quietly as a note.
  */
 .vellum-callout {
   --vellum-callout-accent: var(--muted-foreground);
@@ -1079,10 +1079,6 @@
 
 .vellum-callout-danger {
   --vellum-callout-accent: oklch(0.64 0.2 25);
-}
-
-.vellum-callout-note {
-  --vellum-callout-accent: oklch(0.72 0.18 55);
 }
 
 /*

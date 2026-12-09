@@ -7,8 +7,9 @@ A callout sets one point apart from the surrounding text. Use them sparingly, be
 callouts lose their emphasis when a page has too many of them.
 
 A callout is not a box: a bar in its type's colour runs down its left edge, and its first
-line names the type, such as "Note" or "Warning", with the type's glyph. Warnings and
-dangers are also tinted, so they never read as quietly as a note.
+line names the type, such as "Note" or "Warning", with the type's glyph. A note is grey,
+so it never reads as a warning. Warnings and dangers are also tinted, so they never read
+as quietly as a note.
 
 ```md
 :::note
