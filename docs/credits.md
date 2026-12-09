@@ -33,6 +33,7 @@ uses by default, so code looks the way it does on GitHub and in most editors.
 | Package | What it does |
 | --- | --- |
 | [Phosphor Icons](https://phosphoricons.com) | Every icon in the chrome, the callout glyphs and the code-block language marks. Regular weight for chrome, fill for glyphs. MIT. |
+| [Inter](https://rsms.me/inter/) | The body font, the latin subset of the variable font, taken from [Fontsource](https://fontsource.org). SIL Open Font License 1.1. |
 | [Tailwind CSS](https://tailwindcss.com) | The stylesheet, built to a single file at release time. |
 | [Alpine.js](https://alpinejs.dev) | The theme toggle, tabs, dialogs, sidebar and table-of-contents behaviour, with the anchor, collapse and focus plugins. |
 | [Vite](https://vite.dev) | Builds the CSS and JS bundles. |
@@ -53,5 +54,6 @@ Search ranks sections with BM25, using the scoring constants of [MiniSearch](htt
 
 ## Licences
 
-Vellum is MIT licensed. Every package above is MIT or BSD licensed. Run
+Vellum is MIT licensed. Every package above is MIT or BSD licensed, except Inter, whose
+licence ships beside it as `resources/dist/inter-LICENSE.txt`. Run
 `composer licenses` in your app to see the exact terms for the versions you have installed.
