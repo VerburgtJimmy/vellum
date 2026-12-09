@@ -23,6 +23,17 @@ it('falls back to neutral when the preset is missing or unknown', function (): v
     expect(Theme::preset())->toBe('neutral');
 });
 
+it('uses the bundled font unless the system font is chosen', function (): void {
+    config()->set('vellum.theme.font', null);
+    expect(Theme::font())->toBe('inter');
+
+    config()->set('vellum.theme.font', ' System ');
+    expect(Theme::font())->toBe('system');
+
+    config()->set('vellum.theme.font', 'comic-sans');
+    expect(Theme::font())->toBe('inter');
+});
+
 it('reads one accent colour for both modes', function (): void {
     config()->set('vellum.theme.accent', '#e32c03');
 

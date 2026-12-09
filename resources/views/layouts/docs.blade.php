@@ -9,6 +9,7 @@
     $themePrimary = config('vellum.theme.primary');
     $themePreset = Theme::preset();
     $themeAccent = Theme::accent();
+    $themeFont = Theme::font();
     $rootStyles = ['--radius: '.$themeRadius];
     $playground = config('vellum.openapi.enabled') && config('vellum.openapi.playground', true);
     $favicon = DocsView::favicon();
@@ -22,6 +23,7 @@
 <html
     lang="{{ str_replace('_', '-', app()->getLocale()) }}"
     data-vellum-preset="{{ $themePreset }}"
+    data-vellum-font="{{ $themeFont }}"
     data-vellum-search="{{ Assets::searchJsUrl() }}"
     data-vellum-anchor="{{ Assets::anchorJsUrl() }}"
     data-vellum-focus="{{ Assets::focusJsUrl() }}"
@@ -106,6 +108,9 @@
         {!! config('vellum.fonts') !!}
     @endif
     <style>:root { {{ implode('; ', $rootStyles) }} }</style>
+    @if ($themeFont === 'inter')
+        <link rel="preload" href="{{ Assets::fontUrl() }}" as="font" type="font/woff2" crossorigin>
+    @endif
     <link rel="stylesheet" href="{{ Assets::cssUrl() }}">
     @if ($themeAccent)
         {{-- After the stylesheet so the accent wins the tie with the preset block. --}}

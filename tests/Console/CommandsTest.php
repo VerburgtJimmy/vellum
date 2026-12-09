@@ -154,6 +154,7 @@ it('exports documents assets and search index for a static host', function (): v
     expect($html)->not->toBeFalse()
         ->and($html)->toContain('Hello export')
         ->and($html)->toContain('../vendor/vellum/vellum.css')
+        ->and($html)->toContain('href="../vendor/vellum/inter-latin-wght-normal.woff2?v=')
         ->and($guideHtml)->not->toBeFalse()
         ->and($guideHtml)->toContain('Guide body')
         ->and($guideHtml)->toContain('../../../vendor/vellum/vellum.css')

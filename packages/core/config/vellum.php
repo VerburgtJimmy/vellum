@@ -154,6 +154,8 @@ return [
         'radius' => '0.5rem',
         // light | dark | system
         'default' => 'system',
+        // inter (bundled with the package) | system (the reader's own UI font)
+        'font' => 'inter',
     ],
 
     /*
