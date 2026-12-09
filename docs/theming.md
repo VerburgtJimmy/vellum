@@ -17,7 +17,7 @@ description: Three contrast-tested presets, a brand accent, corner radius, and a
 
 | Preset | Notes |
 | --- | --- |
-| `neutral` | The default grey. `primary` (an oklch hue) only applies to this preset. |
+| `neutral` | The default grey, with no tint. `primary` (an oklch hue) tints it and only applies to this preset. |
 | `ocean` | Cool blue page and a deep navy accent, with a near-black navy dark mode. |
 | `laravel` | The laravel.com colours: warm sand neutrals and the Laravel red. |
 

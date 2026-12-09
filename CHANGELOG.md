@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A `note` callout is grey, where it was orange and read as a second kind of warning
+- The `neutral` preset's buttons, links and step markers are a true grey. They had a faint pink tint from a default hue of 0. `theme.primary` still tints them
 
 ## [0.10.1] - 2026-11-18
 

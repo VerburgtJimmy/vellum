@@ -49,11 +49,9 @@ function presetTokens(string $preset, string $mode): array
     $own = $preset === 'neutral' ? [] : cssBlock($presets, $selector);
     $tokens = array_merge($root, $own);
 
-    // The neutral accent is expressed as a hue variable; resolve it to its default.
-    $hue = $root['--vellum-primary-hue'] ?? '0';
-
+    // With no hue set, the neutral --primary is the grey fallback of its var().
     return array_map(
-        static fn (string $value): string => str_replace('var(--vellum-primary-hue)', $hue, $value),
+        static fn (string $value): string => preg_replace('/^var\(--vellum-primary-tinted,\s*(.+)\)$/', '$1', $value) ?? $value,
         $tokens,
     );
 }
