@@ -4,6 +4,7 @@ import '../css/vellum.css'
 import { prefetch, prefetchHover } from './prefetch.js'
 import { vellumScrollSpy } from './scrollspy.js'
 import { initCards } from './cards.js'
+import { initCodeScroll } from './code-scroll.js'
 import { initCopyButtons } from './copy.js'
 import { initPageMeta } from './page-meta.js'
 import { initSidebar } from './sidebar.js'
@@ -777,6 +778,7 @@ if (!window.Alpine) {
   initCopyButtons()
   initCards()
   initTables()
+  initCodeScroll()
   initImageZoom()
   initPageMeta()
   initSteps()
