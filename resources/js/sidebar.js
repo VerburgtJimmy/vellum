@@ -48,6 +48,18 @@ export function changedSince(updated, readAt) {
   return readAt > 0 && Number.isFinite(changed) && changed > readAt
 }
 
+/**
+ * How far the sidebar has to be scrolled for an entry to sit halfway down it.
+ * Only the sidebar is scrolled: scrollIntoView() would move the page as well.
+ *
+ * @param {number} scrollTop  how far it is scrolled now
+ * @param {{top: number, bottom: number}} box  the sidebar's scroller
+ * @param {{top: number, bottom: number}} entry
+ */
+export function centredScroll(scrollTop, box, entry) {
+  return scrollTop + (entry.top + entry.bottom - box.top - box.bottom) / 2
+}
+
 function storage(kind) {
   try {
     return kind === 'session' ? window.sessionStorage : window.localStorage
@@ -128,7 +140,7 @@ export function initSidebar() {
       const entry = active.getBoundingClientRect()
 
       if (entry.top < box.top || entry.bottom > box.bottom) {
-        active.scrollIntoView({ block: 'center' })
+        scroller.scrollTop = centredScroll(scroller.scrollTop, box, entry)
       }
     }
 
