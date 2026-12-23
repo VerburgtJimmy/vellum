@@ -44,6 +44,11 @@ final class Assets
         return dirname(__DIR__, 2).'/resources/dist/inter-latin-wght-normal.woff2';
     }
 
+    public static function fontLatinExtPath(): string
+    {
+        return dirname(__DIR__, 2).'/resources/dist/inter-latin-ext-wght-normal.woff2';
+    }
+
     public static function cssUrl(): string
     {
         return route('vellum.assets.css', ['v' => self::hash(self::cssPath())]);

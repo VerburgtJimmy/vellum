@@ -76,6 +76,20 @@ it('serves the bundled font uncompressed at the URL vellum.css asks for', functi
         ->toContain('url(./'.substr($url, (int) strrpos($url, '/') + 1).')');
 });
 
+it('serves the extended Latin font at the URL vellum.css asks for, without a preload', function (): void {
+    $this->writeDoc('index.md', "---\ntitle: Home\n---\nZażółć");
+
+    preg_match('/url\(\.\/(inter-latin-ext-wght-normal\.woff2\?v=[0-9a-f]{8})\)/', (string) file_get_contents(Assets::cssPath()), $match);
+
+    $this->get('/vendor/vellum/'.($match[1] ?? 'missing'), ['Accept-Encoding' => 'gzip'])
+        ->assertOk()
+        ->assertHeader('Content-Type', 'font/woff2')
+        ->assertHeaderMissing('Content-Encoding');
+
+    expect($match[1] ?? '')->toEndWith(substr((string) md5_file(Assets::fontLatinExtPath()), 0, 8))
+        ->and((string) $this->get('/docs')->assertOk()->getContent())->not->toContain('inter-latin-ext');
+});
+
 it('keeps the floating-ui runtime in the lazy anchor chunk only', function (): void {
     $main = file_get_contents(Assets::jsPath());
     $chunk = file_get_contents(Assets::anchorJsPath());

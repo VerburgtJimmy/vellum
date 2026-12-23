@@ -22,25 +22,28 @@ function stripCssImports() {
 }
 
 /**
- * Version the font URL in vellum.css the way Assets versions the other files,
+ * Version the font URLs in vellum.css the way Assets versions the other files,
  * so the layout's preload matches it, and ship the font's licence beside it.
  */
 function interFont() {
-  const font = 'inter-latin-wght-normal.woff2'
+  const fonts = ['inter-latin-wght-normal.woff2', 'inter-latin-ext-wght-normal.woff2']
 
   return {
     name: 'vellum-inter-font',
     enforce: 'post',
     generateBundle(_options, bundle) {
-      const file = bundle[font]
       const css = bundle['vellum.css']
 
-      if (!file || !css) {
-        this.error(`${font} or vellum.css missing from the build`)
-      }
+      for (const font of fonts) {
+        const file = bundle[font]
 
-      const hash = createHash('md5').update(file.source).digest('hex').slice(0, 8)
-      css.source = String(css.source).replaceAll(font, `${font}?v=${hash}`)
+        if (!file || !css) {
+          this.error(`${font} or vellum.css missing from the build`)
+        }
+
+        const hash = createHash('md5').update(file.source).digest('hex').slice(0, 8)
+        css.source = String(css.source).replaceAll(font, `${font}?v=${hash}`)
+      }
 
       this.emitFile({
         type: 'asset',

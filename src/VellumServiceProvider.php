@@ -120,6 +120,8 @@ final class VellumServiceProvider extends ServiceProvider
             ->name('vellum.assets.playground');
         Route::get('/vendor/vellum/inter-latin-wght-normal.woff2', [AssetController::class, 'font'])
             ->name('vellum.assets.font');
+        Route::get('/vendor/vellum/inter-latin-ext-wght-normal.woff2', [AssetController::class, 'fontLatinExt'])
+            ->name('vellum.assets.font-latin-ext');
     }
 
     private function registerRoutes(): void

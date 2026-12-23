@@ -116,6 +116,11 @@ gap between them, so the two corners nest evenly at any `radius`.
 host for it. `system` uses the reader's own UI font. A layout published from an earlier
 release keeps the system font until it is published again.
 
+The bundled files cover the Latin script, including the accented letters of languages such
+as Polish, Czech and Turkish. The extra letters are a second file, fetched only by a page
+that uses them. Other scripts, such as Cyrillic and Greek, and some Vietnamese letters use
+the reader's system font.
+
 ```php
 'font' => 'system',
 ```
