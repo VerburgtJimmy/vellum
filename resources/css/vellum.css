@@ -1312,6 +1312,15 @@ a.vellum-step-indicator:hover {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent);
 }
 
+.vellum-step[data-vellum-step-current] > a.vellum-step-indicator:hover {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+/* The number is a link, but not one of prose's underlined ones. */
+.vellum-prose .vellum-step > a.vellum-step-indicator {
+  text-decoration: none;
+}
+
 .vellum-step-content > :first-child {
   margin-top: 0;
 }
