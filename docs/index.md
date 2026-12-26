@@ -13,10 +13,16 @@ You write pages in Markdown. The built-in callouts, tabs, steps and cards use `:
 
 :::steps
 ## Require the package
-`composer require jimmyverburgt/vellum`
+
+```bash
+composer require jimmyverburgt/vellum
+```
 
 ## Publish stubs
-`php artisan vellum:install`
+
+```bash
+php artisan vellum:install
+```
 
 ## Open the site
 Visit `/docs` and edit `resources/docs/`.

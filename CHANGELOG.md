@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The wash that sweeps down a code block after copying passes once
+- Polish, Czech, Turkish and other extended Latin letters use Inter too, instead of the reader's system font
+- A code block that scrolls can be focused and scrolled from the keyboard
+- The number beside a step is not underlined
+- The install command in the starter pages' steps is a code block with a copy button
+- A page whose sidebar entry is far down no longer opens scrolled down
 
 ## [0.10.1] - 2026-11-18
 

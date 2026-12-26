@@ -49,6 +49,11 @@ final class AssetController extends Controller
         return $this->file($request, Assets::fontPath(), 'font/woff2', compress: false);
     }
 
+    public function fontLatinExt(Request $request): Response
+    {
+        return $this->file($request, Assets::fontLatinExtPath(), 'font/woff2', compress: false);
+    }
+
     private function file(Request $request, string $path, string $contentType, bool $compress = true): Response
     {
         if (! is_file($path)) {

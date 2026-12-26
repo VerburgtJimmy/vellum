@@ -37,7 +37,10 @@ composer require jimmyverburgt/vellum
 Require Vellum with Composer.
 
 ## Publish starter docs
-Run `php artisan vellum:install`.
+
+```bash
+php artisan vellum:install
+```
 :::
 
 :::cards

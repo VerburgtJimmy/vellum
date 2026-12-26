@@ -5,7 +5,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Inter (SIL OFL 1.1, see inter-LICENSE.txt), latin subset. Fetched only where the family is used. */
+/* Inter (SIL OFL 1.1, see inter-LICENSE.txt), latin and latin-ext subsets. Each is fetched only where
+   the family is used for a character in its range. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @font-face {
   font-family: "Inter Variable";
   font-style: normal;
@@ -731,6 +741,17 @@
   padding: 0.75rem 0;
 }
 
+/* Code that scrolls takes focus (code-scroll.js). The ring sits inside, as the
+   box around it clips, and the corner controls are cut short of it. */
+.vellum-prose pre:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--vellum-surface-radius);
+}
+
+.vellum-code:has(pre:focus-visible) > :is(.vellum-code-actions, .vellum-code-copy) {
+  clip-path: inset(0 2px 0 0);
+}
+
 /* A title is a file tab, joined to the code under it. */
 .vellum-code[data-vellum-code-kind='file'] > .vellum-code-header {
   align-items: flex-end;
@@ -1300,6 +1321,15 @@ a.vellum-step-indicator:hover {
 
 .vellum-step[data-vellum-step-current] > .vellum-step-indicator {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+.vellum-step[data-vellum-step-current] > a.vellum-step-indicator:hover {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+/* The number is a link, but not one of prose's underlined ones. */
+.vellum-prose .vellum-step > a.vellum-step-indicator {
+  text-decoration: none;
 }
 
 .vellum-step-content > :first-child {
