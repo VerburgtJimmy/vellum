@@ -1,4 +1,4 @@
-# 0.10
+# 0.11
 class Vellum\Answers\Aliases
 class Vellum\Answers\AnswerIndex
 class Vellum\Answers\AnswersBuild
@@ -173,6 +173,7 @@ constant Vellum\Search\SearchDriver::BUILTIN_ALIAS
 constant Vellum\View\ScriptStrings::FILES
 constant Vellum\View\ScriptStrings::KEYS
 constant Vellum\View\ScriptStrings::PLAYGROUND
+constant Vellum\View\Theme::FONTS
 constant Vellum\View\Theme::PRESETS
 method Vellum\Answers\Aliases::names(array $section) static
 method Vellum\Answers\Aliases::terms(array $section) static
@@ -362,10 +363,12 @@ method Vellum\Http\DocsView::canonical(string $path, bool $staticExport = …) s
 method Vellum\Http\DocsView::changelog(Vellum\Content\ContentRepository $repository, Vellum\Changelog\Changelog $changelog, bool $staticExport = …) static
 method Vellum\Http\DocsView::document(Vellum\Content\ContentRepository $repository, Vellum\Content\Document $document, Vellum\Content\HeadingExtractor $headingExtractor, bool $cacheFragment = …, bool $staticExport = …) static
 method Vellum\Http\DocsView::editUrl(Vellum\Content\Document $document) static
+method Vellum\Http\DocsView::favicon() static
 method Vellum\Http\DocsView::pageTitle(string $title) static
 method Vellum\Http\DocsView::rawSlug(Vellum\Content\Document $document) static
 method Vellum\Http\DocsView::rawUrl(Vellum\Content\Document $document) static
 method Vellum\Http\DocsView::readingMinutes(string $html) static
+method Vellum\Http\DocsView::socialImage(?string $page = …, bool $staticExport = …) static
 method Vellum\Http\DocsView::source(Vellum\Content\Document $document) static
 method Vellum\Http\DocsView::updated(?string $updated) static
 method Vellum\Http\LinkHeader::add(Symfony\Component\HttpFoundation\Response $response, string $url, string $rel, ?string $type = …) static
@@ -699,6 +702,9 @@ method Vellum\View\Assets::cssPath() static
 method Vellum\View\Assets::cssUrl() static
 method Vellum\View\Assets::focusJsPath() static
 method Vellum\View\Assets::focusJsUrl() static
+method Vellum\View\Assets::fontLatinExtPath() static
+method Vellum\View\Assets::fontPath() static
+method Vellum\View\Assets::fontUrl() static
 method Vellum\View\Assets::jsPath() static
 method Vellum\View\Assets::jsUrl() static
 method Vellum\View\Assets::playgroundJsPath() static
@@ -716,6 +722,7 @@ method Vellum\View\ScriptStrings::all(bool $playground = …) static
 method Vellum\View\ScriptStrings::json(bool $playground = …) static
 method Vellum\View\Theme::accent() static
 method Vellum\View\Theme::configuredPreset() static
+method Vellum\View\Theme::font() static
 method Vellum\View\Theme::preset() static
 property Vellum\Answers\AnswerIndex::$sections
 property Vellum\Answers\AnswerIndex::$synonyms

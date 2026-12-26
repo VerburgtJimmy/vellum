@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.11.0] - 2026-12-27
 
 ### Added
 
@@ -17,16 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `note` callout is grey instead of orange
 - The `neutral` preset is a true grey, without the faint pink tint. `theme.primary` still tints it
 - A tab group is one surface, with no second box around its panel or its code
-- Pages use Inter, bundled with the package and served with its other assets, instead of the reader's system font. Set `theme.font` to `system` to switch back
+- Pages use Inter, bundled with the package and served with its other assets, instead of the reader's system font. It covers the Latin script, including the extra letters of languages such as Polish, Czech and Turkish. Set `theme.font` to `system` to switch back
 
 ### Fixed
 
 - The wash that sweeps down a code block after copying passes once
-- Polish, Czech, Turkish and other extended Latin letters use Inter too, instead of the reader's system font
 - A code block that scrolls can be focused and scrolled from the keyboard
 - The number beside a step is not underlined
 - The install command in the starter pages' steps is a code block with a copy button
 - A page whose sidebar entry is far down no longer opens scrolled down
+- `vellum:export` keeps the host in `og:image` and `twitter:image` tags set through `fonts`, which it used to cut to a path
 
 ## [0.10.1] - 2026-11-18
 

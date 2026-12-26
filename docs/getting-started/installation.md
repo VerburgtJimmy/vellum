@@ -25,7 +25,7 @@ This installs the docs site and `jimmyverburgt/vellum-core`, the engine it runs 
 php artisan vellum:install
 ```
 
-`vellum:install` publishes `config/vellum.php`, copies starter Markdown into `resources/docs` and copies the compiled CSS and JavaScript to `public/vendor/vellum`.
+`vellum:install` publishes `config/vellum.php`, copies starter Markdown into `resources/docs` and copies the compiled CSS, JavaScript and fonts to `public/vendor/vellum`.
 
 ## Open the site
 
