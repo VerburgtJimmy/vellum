@@ -1,11 +1,58 @@
 ---
 title: Upgrade
-description: Upgrading from 0.9 to 0.10, from 0.8 to 0.9, from 0.7 to 0.8, from 0.6 to 0.7, within 0.6, from 0.5 to 0.6, and from 0.2 to the 0.5 freeze.
+description: Upgrading from 0.10 to 0.11, from 0.9 to 0.10, from 0.8 to 0.9, from 0.7 to 0.8, from 0.6 to 0.7, within 0.6, from 0.5 to 0.6, and from 0.2 to the 0.5 freeze.
 ---
 
 0.5 froze the keys in `config/vellum.php` and the page frontmatter names. Later releases add keys without renaming any, and no key will be removed before 1.0.
 
 The requirements have been PHP 8.4+ and Laravel 11, 12, or 13 since 0.2.
+
+## 0.10 to 0.11
+
+```bash
+composer require jimmyverburgt/vellum:^0.11
+```
+
+`^0.10` in your `composer.json` allows only 0.10 releases, so `composer update` on its own does not install 0.11. Your content and config need no changes. What you may notice, most likely first:
+
+### Pages use Inter
+
+Inter is the default font, with or without the new `theme.font` key in your config. To keep the reader's system font, add the key to the `theme` array:
+
+```php
+'theme' => [
+    // ...
+    'font' => 'system',
+],
+```
+
+A font you set through `fonts` still wins. Set `font` to `system` there too, so Inter is not downloaded for nothing. See [Fonts](/docs/theming#fonts).
+
+### Assets in `public/vendor/vellum`
+
+If you have run `vellum:install`, your web server serves the copies in this folder, and they stay at 0.10. Pages then keep the old styles, scripts and font, and download Inter without using it. Delete the folder and the package serves its own files, or copy them again:
+
+```bash
+php artisan vellum:install
+```
+
+This leaves your config and pages alone, but puts back any starter page you deleted.
+
+### A layout you copied
+
+A copy of `layouts/docs.blade.php` from an earlier release still works. It keeps the system font and ignores `favicon` and `social_image`. Copy it again from 0.11 to have them.
+
+### Icon and image tags in `fonts`
+
+Tags you put in the top-level `fonts` key keep working. For a favicon or a social image, use the new `favicon` and `social_image` keys instead, and take the `rel="icon"`, `og:image` and `twitter:image` tags out of `fonts`. If you set both, the page has both tags, and which one is used is up to the browser or the site showing the link. `social_image` also switches Twitter to the large card.
+
+Leave tags the keys do not cover, such as `apple-touch-icon`, in `fonts`.
+
+### What readers will notice
+
+- A `note` callout is grey instead of orange.
+- The `neutral` preset has no pink tint, unless you set `theme.primary`.
+- A tab group is one surface, without a second box around its panel.
 
 ## 0.9 to 0.10
 

@@ -20,11 +20,11 @@ php artisan vellum:install [--force]
 ```
 
 Publishes `config/vellum.php`, copies starter Markdown into `vellum.path`
-(`resources/docs` by default), and copies the compiled CSS and JavaScript into
+(`resources/docs` by default), and copies the compiled CSS, JavaScript and fonts into
 `public/vendor/vellum`.
 
 Config and Markdown files that already exist are skipped, so running the command again does
-not overwrite your work. The CSS and JavaScript are always overwritten.
+not overwrite your work. The CSS, JavaScript and fonts are always overwritten.
 
 `--force` overwrites the published config and any starter Markdown files with the same
 names. Use it after a package upgrade to get the new stubs, and review the diff before
